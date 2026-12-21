@@ -1,0 +1,41 @@
+name: aipractice
+
+services:
+
+  # Python 開發環境
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aipractice-python
+    working_dir: /app
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+    tty: true
+    stdin_open: true
+    networks:
+      - ai-network
+
+  # Ollama Local LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: aipractice-ollama
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge
+
+volumes:
+  ollama_data:

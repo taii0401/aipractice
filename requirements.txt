@@ -1,0 +1,11 @@
+# Environment variables
+python-dotenv
+
+# HTTP Client
+requests
+
+# Ollama Python SDK
+ollama
+
+# Testing
+pytest
