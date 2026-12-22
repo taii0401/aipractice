@@ -9,3 +9,6 @@ ollama
 
 # Testing
 pytest
+
+# Jupyter Notebook
+ipykernel
