@@ -4,7 +4,7 @@ python-dotenv
 # HTTP Client
 requests
 
-# Ollama Python SDK
+# LLM SDK
 ollama
 
 # Testing
@@ -12,3 +12,10 @@ pytest
 
 # Jupyter Notebook
 ipykernel
+
+# Data Analysis
+numpy
+pandas
+
+# Data Visualization
+matplotlib
