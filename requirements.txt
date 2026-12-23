@@ -12,6 +12,7 @@ pytest
 
 # Jupyter Notebook
 ipykernel
+jupyterlab
 
 # Data Analysis
 numpy

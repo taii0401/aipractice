@@ -8,6 +8,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: aipractice-python
+    ports:
+      - "127.0.0.1:8888:8888"
     working_dir: /app
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     environment:
@@ -20,6 +22,12 @@ services:
     stdin_open: true
     networks:
       - ai-network
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --allow-root
 
   # Ollama Local LLM
   ollama:
