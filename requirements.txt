@@ -6,6 +6,9 @@ requests
 
 # LLM SDK
 ollama
+openai
+anthropic
+google-genai
 
 # Testing
 pytest
