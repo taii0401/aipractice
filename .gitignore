@@ -16,6 +16,7 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
+books/
 
 # Jupyter
 .ipynb_checkpoints/
